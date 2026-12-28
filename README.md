@@ -13,6 +13,7 @@ Python 3 only, no packages to install.
 ```
 python kueri.py "sql/*.sql"   # build udara.db and run every query
 python halaman.py             # refresh the numbers in site/data.js
+python periksa.py             # recompute them without SQL and compare
 ```
 
 Then open `site/index.html`. The data is already in `data/`; `python ambil.py` downloads it again.
@@ -35,7 +36,8 @@ The first draft used a global air quality model because it had no gaps. Compared
 ## Limits
 
 - One monitor. Streets and other parts of the city can differ.
-- 36,765 of 43,824 possible hours have a valid reading (84%). Readings of -999 were dropped.
+- 36,764 of 43,824 possible hours have a valid reading (84%). Readings of -999 were dropped.
+- Times mark the end of each hour: a reading at 17:00 covers 16:00 to 17:00.
 - The data stops in 2021 because later years have too many gaps.
 - Heat and rain come from the ERA5 weather model, not from the monitor.
 - Hours above 55.4 µg/m³ use Indonesia's "unhealthy" cutoff, which is meant for 24-hour averages. Read it as a comparison between hours.

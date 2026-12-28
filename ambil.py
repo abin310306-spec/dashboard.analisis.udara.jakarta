@@ -36,8 +36,11 @@ def day_rows(key):
 
 
 def clean(rows):
-    """The station writes -999 when it has no reading. Keep 0 to 900 and one row per hour."""
-    return sorted({t: v for t, v in rows if 0 <= v < 900}.items())
+    """The station writes -999 when it has no reading. Keep 0 to 900, one row per hour.
+
+    Times mark the end of the hour, so the last file spills one row into 2022. Drop it.
+    """
+    return sorted({t: v for t, v in rows if 0 <= v < 900 and int(t[:4]) in YEARS}.items())
 
 
 def write(path, header, rows):

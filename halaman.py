@@ -10,7 +10,7 @@ def summary(month):
     where = "1=1" if month == 0 else f"u.bulan = {int(month)}"
     rows = db.execute(f"""
         SELECT u.jam, AVG(u.pm25), AVG(c.terasa_c), 100.0 * AVG(c.hujan_mm >= 0.5)
-        FROM udara u JOIN cuaca c ON c.waktu = u.waktu WHERE {where} GROUP BY u.jam ORDER BY u.jam""").fetchall()
+        FROM udara u LEFT JOIN cuaca c ON c.waktu = u.waktu WHERE {where} GROUP BY u.jam ORDER BY u.jam""").fetchall()
     best = min(WINDOW, key=lambda h: rows[h][1])
     # Same-day comparison: on how many days was the best hour cleaner than hour h?
     wins = dict(db.execute(f"""
