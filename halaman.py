@@ -1,4 +1,4 @@
-"""Summarise the database into site/data.js, the only data the page loads."""
+"""Summarise the database into docs/data.js, the only data the page loads."""
 import json
 from kueri import database
 
@@ -22,6 +22,6 @@ def summary(month):
 
 data = {"months": [summary(m) for m in range(13)],
         "hours": db.execute("SELECT COUNT(*) FROM udara").fetchone()[0]}
-with open("site/data.js", "w", encoding="utf-8") as f:
+with open("docs/data.js", "w", encoding="utf-8") as f:
     f.write("const DATA = " + json.dumps(data, separators=(",", ":")) + ";\n")
-print("site/data.js", data["hours"], "hours")
+print("docs/data.js", data["hours"], "hours")

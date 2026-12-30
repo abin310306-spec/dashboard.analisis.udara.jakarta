@@ -4,7 +4,19 @@ People in Jakarta often run at sunrise. The air says they should wait until late
 
 At one monitor in Central Jakarta, fine dust (PM2.5) averaged **42.7 µg/m³ at 06:00** and **22.8 µg/m³ at 17:00** from 2017 to 2021. On the same day, 17:00 was cleaner than 06:00 on **75% of 1,427 days**. The gap shows up in all five years and in all twelve months.
 
-The page in `site/` lets you pick a month and the hour you usually go out, then shows a cleaner hour next to how hot and rainy it tends to be. The interface is in Indonesian.
+The page in `docs/` lets you pick a month and the hour you usually go out, then shows a cleaner hour next to how hot and rainy it tends to be. The interface is in Indonesian.
+
+**[Open the page](https://abin310306-spec.github.io/dashboard.analisis.udara.jakarta/)**
+
+## Conclusion
+
+If you can choose your hour, run around 17:00 instead of at sunrise. That hour had about half the fine dust of 06:00, and the gap held in every month and every year of the data.
+
+The clean hour has a price. It feels about 3 °C hotter than 06:00, and it rains in 17% of those hours against 7% in the morning.
+
+The season counts too. If mornings are your only option, January at 06:00 (23.7 µg/m³) was still cleaner than July at 17:00 (34.4).
+
+On one day in four, 17:00 was no cleaner than 06:00. Use this as a habit to plan around, and check a live monitor before you go.
 
 ## Run it
 
@@ -12,11 +24,11 @@ Python 3 only, no packages to install.
 
 ```
 python kueri.py "sql/*.sql"   # build udara.db and run every query
-python halaman.py             # refresh the numbers in site/data.js
+python halaman.py             # refresh the numbers in docs/data.js
 python periksa.py             # recompute them without SQL and compare
 ```
 
-Then open `site/index.html`. The data is already in `data/`; `python ambil.py` downloads it again.
+Then open `docs/index.html`. The data is already in `data/`; `python ambil.py` downloads it again.
 
 ## Questions, one SQL file each
 
