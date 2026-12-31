@@ -4,7 +4,11 @@ People in Jakarta often run at sunrise. The air says they should wait until late
 
 At one monitor in Central Jakarta, fine dust (PM2.5) averaged **42.7 µg/m³ at 06:00** and **22.8 µg/m³ at 17:00** from 2017 to 2021. On the same day, 17:00 was cleaner than 06:00 on **75% of 1,427 days**. The gap shows up in all five years and in all twelve months.
 
-The page in `docs/` lets you pick a month and the hour you usually go out, then shows a cleaner hour next to how hot and rainy it tends to be. The interface is in Indonesian.
+The page in `docs/` is in Indonesian and has three parts you can play with:
+
+- **A 24-hour track around Monas.** Guess the cleanest hour, then reveal it. Each block is as tall as that hour's average PM2.5, and one speck of dust is 1 µg/m³. Pick a month to see it change, next to heat and rain.
+- **A drawer of 12 months.** The top edge of each card is that month's average day.
+- **A tear-off calendar.** Tear random real dates and count how often 17:00 beat 06:00.
 
 **[Open the page](https://abin310306-spec.github.io/dashboard.analisis.udara.jakarta/)**
 
@@ -25,6 +29,7 @@ Python 3 only, no packages to install.
 ```
 python kueri.py "sql/*.sql"   # build udara.db and run every query
 python halaman.py             # refresh the numbers in docs/data.js
+python harian.py              # pack every hour into docs/harian.js for the calendar
 python periksa.py             # recompute them without SQL and compare
 ```
 
@@ -60,6 +65,7 @@ The first draft used a global air quality model because it had no gaps. Compared
 - PM2.5: US diplomatic post, Jakarta Central, from the [OpenAQ](https://openaq.org) archive (location 8637)
 - Weather: [Open-Meteo](https://open-meteo.com) historical API, ERA5, CC BY 4.0
 - Category cutoffs: [BMKG](https://www.bmkg.go.id/kualitas-udara/pm25)
+- Drawing engine: [Hairline](https://github.com/lucasmarkes/hairline) by Lucas Marques, MIT, unmodified in `docs/hairline.js`
 - Typeface: Plus Jakarta Sans, SIL Open Font License
 
 Code is under the MIT License. The data keeps its own terms.

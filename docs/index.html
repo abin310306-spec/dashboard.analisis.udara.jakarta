@@ -1,132 +1,48 @@
 <!doctype html>
-<html lang="id">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Jam berapa udara Jakarta paling bersih?</title>
-<meta name="description" content="Pilih bulan dan jam olahragamu, lalu lihat jam mana yang debu halusnya paling sedikit. Data alat ukur Jakarta Pusat, 2017 sampai 2021.">
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jam berapa udara Jakarta paling bersih?</title><meta name="description" content="Tebak jam paling bersih di Jakarta Pusat, lalu cek dengan data alat ukur 2017 sampai 2021.">
 <style>
 @font-face{font-family:PJS;src:url(font/plus-jakarta-sans-latin-400-normal.woff2);font-weight:400;font-display:swap}
 @font-face{font-family:PJS;src:url(font/plus-jakarta-sans-latin-700-normal.woff2);font-weight:700;font-display:swap}
 @font-face{font-family:PJS;src:url(font/plus-jakarta-sans-latin-800-normal.woff2);font-weight:800;font-display:swap}
-:root{--langit:#dbe8ef;--terang:#f3f8fa;--tinta:#15262f;--redup:#435762;--debu:#8398a3;--kamu:#a83a08;--bersih:#0a6355}
-*{box-sizing:border-box}
-body{margin:0;background:var(--langit);color:var(--tinta);font:400 17px/1.6 PJS,system-ui,sans-serif}
-main,footer,.isi{max-width:1080px;margin:auto;padding:0 clamp(16px,4vw,40px)}
-h1{font-size:clamp(34px,6.4vw,64px);line-height:1.05;letter-spacing:-.025em;font-weight:800;margin:clamp(36px,7vw,72px) 0 16px;max-width:14ch;text-wrap:balance}
-h2{font-size:clamp(24px,3.4vw,34px);line-height:1.15;letter-spacing:-.015em;margin:0 0 12px;text-wrap:balance}
-p{margin:0 0 16px;max-width:62ch}
-.alat{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:32px 48px;margin-top:40px;align-items:end}
-.pilih{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:end;grid-column:1/-1}
-.pilih label{font-weight:700;display:grid;gap:6px}
-select{font:inherit;min-height:48px;padding:8px 14px;border:2px solid var(--tinta);border-radius:6px;background:var(--terang);color:inherit;cursor:pointer}
-.geser{flex:1 1 260px}
-input[type=range]{width:100%;height:48px;margin:0;accent-color:var(--kamu);cursor:pointer}
-:focus-visible{outline:3px solid var(--kamu);outline-offset:3px}
-svg{display:block;width:100%;height:auto;overflow:visible}
-svg text{font-family:inherit;fill:var(--redup)}
-.kolom{cursor:pointer}.kolom:hover rect{fill:#15262f12}
-figure{margin:0}figcaption{color:var(--redup);font-size:15px;margin-top:10px;max-width:62ch}
-.hasil{align-self:center}
-.hasil .besar{font-size:26px;line-height:1.3;font-weight:700;letter-spacing:-.01em;margin-bottom:20px}
-.k{color:var(--kamu)}.b{color:var(--bersih)}
-table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
-th,td{padding:9px 6px;text-align:right;border-bottom:1px solid #15262f2e}
-th:first-child,td:first-child{text-align:left;padding-left:0}thead th{font-size:15px}
-section{margin-top:clamp(64px,10vw,112px)}
-.bulan{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:32px 48px;align-items:start}
-.batas{background:var(--tinta);color:#e9f1f5;margin-top:clamp(64px,10vw,112px);padding:clamp(40px,7vw,72px) 0}
-.batas ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px 40px}
-.batas a{color:#fff}
-details{margin-top:32px}summary{cursor:pointer;font-weight:700;padding:12px 0}
-td{white-space:nowrap}.gulir{overflow-x:auto}
-footer{padding-block:28px 48px;font-size:15px}
-@media(max-width:760px){#garis text{font-size:18px}.alat,.bulan{grid-template-columns:minmax(0,1fr)}}
-</style>
-</head>
+/* warna latar lintasan mengikuti debu jam yang dipilih: biru bersih sampai cokelat pekat */
+@property --udara{syntax:"<color>";inherits:true;initial-value:#e1eff4}
+:root{--kertas:#f6f3ec;--tinta:#16232b;--redup:#46545c;--kamu:#a83a08;--bersih:#0a6355;--lembut:cubic-bezier(.16,1,.3,1);--tepi:clamp(18px,4.4vw,64px)}
+*{box-sizing:border-box}body{margin:0;background:var(--kertas);color:var(--tinta);font:400 17px/1.55 PJS,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2{font-weight:800;letter-spacing:-.035em;line-height:1.03;margin:0;text-wrap:balance}h1{font-size:clamp(38px,4.3vw,68px)}.utuh{white-space:nowrap}h2{font-size:clamp(30px,3.6vw,52px)}p{margin:0;max-width:56ch;text-wrap:pretty}.k{color:var(--kamu)}.b{color:var(--bersih)}[hidden]{display:none!important}
+button,select,input{font:inherit;color:inherit}button,select,input[type=range],summary,a{cursor:pointer}:focus-visible{outline:3px solid var(--tinta);outline-offset:3px}#kalimat:focus{outline:0}
+.t{min-height:50px;padding:0 22px;border:1.5px solid var(--tinta);border-radius:5px;background:none;font-weight:700;transition:background .35s var(--lembut),color .35s var(--lembut),transform .35s var(--lembut)}.t:hover{background:var(--tinta);color:var(--kertas)}.t:active{transform:scale(.97)}.t.utama{background:var(--tinta);color:var(--kertas)}.t.utama:hover{background:var(--kamu);border-color:var(--kamu)}.t:disabled{opacity:.45;cursor:not-allowed;background:none;color:inherit}
+svg{display:block;width:100%;height:auto;overflow:visible;user-select:none;-webkit-user-select:none}
+.hl :is(path,circle,rect){fill:var(--pelat);stroke:var(--tinta);stroke-width:1.35;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round;transition:fill .45s var(--lembut),stroke .3s}.hl .nf{fill:none}.hl .lo{stroke-width:.8;stroke-opacity:.55}.hl .dash{stroke-dasharray:3 5}
+.hl text{font-family:PJS,sans-serif;fill:var(--tinta);pointer-events:none}.hl .angka{paint-order:stroke;stroke:var(--pelat);stroke-width:7px;stroke-linejoin:round}#lintasan .jam{font-size:19px;font-weight:700}#lintasan .bersih .jam{fill:#fff}#lintasan .kamu .jam{opacity:0}.hl .sumbu{font-size:15px;fill:var(--redup)}.hl .angka{font-size:24px;font-weight:800;letter-spacing:-.03em}.hl text.kamu{fill:var(--kamu);font-weight:700}.hl text.bersih{fill:var(--bersih);font-weight:700}
+#lintas{background:var(--udara);transition:--udara 1s var(--lembut);--pelat:var(--udara);min-height:min(100svh,960px);display:grid;grid-template-columns:minmax(0,34fr) minmax(0,66fr);gap:clamp(12px,3vw,48px);align-items:center;padding:clamp(28px,5vh,56px) var(--tepi) clamp(28px,5vh,52px)}
+#lintas .kiri{display:grid;gap:22px;align-content:center}#tanya,#jawab{display:grid;gap:20px}.baris{display:flex;flex-wrap:wrap;gap:12px}
+#kalimat{font-size:clamp(20px,1.75vw,25px);line-height:1.3;font-weight:700;letter-spacing:-.015em}#nilaitebak{color:var(--redup)}#jawab{animation:naik .9s var(--lembut)}@keyframes naik{from{opacity:0;transform:translateY(22px)}}
+.kendali{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 24px;align-items:end;max-width:760px;margin:0 auto;width:100%}.kendali label{font-weight:700;font-size:16px}select{min-height:46px;border:1.5px solid var(--tinta);border-radius:5px;background:var(--udara);padding:0 12px;font-weight:700}input[type=range]{width:100%;height:46px;margin:0;accent-color:var(--kamu)}body:not(.dibuka) .kendali>.bln{display:none}body:not(.dibuka) .kendali{grid-template-columns:1fr}#lket{font-size:15px;color:var(--redup);margin:6px auto 0;max-width:760px}body:not(.dibuka) #lket{visibility:hidden}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{padding:8px 6px;text-align:right;border-top:1px solid rgb(22 35 43/.28);white-space:nowrap}thead :is(th,td){border:0}th:first-child{text-align:left;padding-left:0}
+#lintasan .balok.kamu>path:first-child{fill:var(--kamu)}#lintasan .balok.bersih>path:first-child{fill:var(--bersih)}#lintasan .balok:is(.kamu,.bersih) .lo{stroke:#fff;stroke-opacity:.75}#lintasan .sorot>path:first-child{stroke-width:2.8}#lintasan .pelari path{stroke-width:3.4}#lintasan .pelari circle{stroke-width:2.6}#lintasan .debu circle{fill:#5d4a38;stroke:none;vector-effect:none}.gagang{fill:transparent!important;stroke:none!important;touch-action:none;pointer-events:none}@media (pointer:coarse){.gagang{pointer-events:all}}
+.bendera{opacity:0;transition:opacity .5s .5s}.bendera.ada{opacity:1}.bendera path{stroke:var(--bersih)!important;stroke-width:2!important}.bendera path+path{fill:var(--bersih)!important}.bendera .angka{fill:var(--bersih)}#lintasan>svg>g>.angka{fill:var(--kamu)}#lintasan svg{touch-action:pan-y}
+section.isi{padding:clamp(72px,11vh,128px) var(--tepi) 0;--pelat:var(--kertas)}#bagbulan .atas{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px clamp(28px,6vw,96px);align-items:end;margin-bottom:clamp(20px,4vh,44px)}#lketer{min-height:7.4em}#lnama{font-size:26px;font-weight:800;letter-spacing:-.025em;line-height:1.2}#lketer .t{margin-top:14px}
+#laci .kartu{cursor:pointer}#laci .nama{font-size:16px}#laci circle.kamu,.lembar .kamu:is(rect){fill:var(--kamu);stroke:none}#laci circle.bersih,.lembar .bersih:is(rect){fill:var(--bersih);stroke:none}#laci .tik{opacity:0;transition:opacity .3s}#laci .aktif .tik{opacity:1}#laci .aktif>path{stroke-width:2.6;fill:#fff}#laci .nama.aktif{font-weight:800}#laci path.kamu{stroke:var(--kamu)}#laci path.bersih{stroke:var(--bersih)}#laci .angka{font-size:20px}
+#lbulan{display:flex;flex-wrap:wrap;gap:0;margin-top:26px;border:1.5px solid var(--tinta);border-radius:5px;overflow:hidden}#lbulan button{flex:1 1 86px;min-height:46px;border:0;background:none;font-size:15px;padding:0 6px;transition:background .35s}#lbulan button:hover{background:#e9e3d6}#lbulan button[aria-pressed=true]{background:var(--tinta);color:var(--kertas);font-weight:700}#lbulan button:focus-visible{outline-offset:-5px}
+#baghari{display:grid;grid-template-columns:minmax(300px,36fr) minmax(0,38fr) minmax(0,32fr);gap:clamp(24px,4vw,64px);align-items:center;padding-bottom:clamp(72px,11vh,128px)}#baghari .kata{display:grid;gap:20px}#hari{min-height:4.7em}.lembar{transform-box:fill-box;transform-origin:85% 0}.jilid{fill:var(--tinta)!important}.lembar>path:first-child{fill:#fff}.kbulan{font-size:19px;font-weight:700}.ktgl{font-size:124px;font-weight:800;letter-spacing:-.06em}.lembar .biasa{fill:#c9c6bd;stroke:none}.hl .kecil{font-size:16px}.lembar .sumbu{font-size:13px!important}
+#tumpukan .pile.kamu path{stroke:var(--kamu)}#tumpukan .pile.bersih path{stroke:var(--bersih)}.hitung{display:grid;grid-template-columns:1fr 1fr;gap:18px;font-size:16px;line-height:1.3}.hitung b{display:block;font-size:44px;line-height:1;letter-spacing:-.04em;font-weight:800;font-variant-numeric:tabular-nums}#total{min-height:4.7em;margin-top:18px}
+.batas{background:var(--tinta);color:#edf2f3;padding:clamp(64px,10vh,112px) var(--tepi);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:32px clamp(28px,6vw,96px)}.batas ul{margin:0;padding:0;list-style:none}.batas li{padding:14px 0;border-top:1px solid rgb(255 255 255/.28);max-width:72ch}.batas :focus-visible{outline-color:#fff}details{grid-column:1/-1}summary{font-weight:700;padding:14px 0}.gulir{overflow-x:auto}.batas th,.batas td{border-color:rgb(255 255 255/.2)}footer{padding:28px var(--tepi) 44px;font-size:15px}footer p{max-width:none}a{color:inherit;text-underline-offset:4px}
+@media (max-width:1000px){#baghari{grid-template-columns:1fr 1fr}#baghari .kata{grid-column:1/-1}}
+@media (max-width:1080px){#lintas{grid-template-columns:minmax(0,1fr);min-height:0;gap:18px;padding-top:26px}#lintas .kiri{display:contents}#lintas h1{order:-2}#lintas .kanan{order:-1;max-width:820px;width:100%;margin-inline:auto}#jawab{max-width:640px}}
+@media (max-width:760px){#lintas .kanan{margin-inline:-14px;width:auto}#jawab th:first-child{white-space:normal}#jawab :is(th,td){padding-inline:3px}.kendali,#lket{padding-inline:14px}body .kendali{grid-template-columns:minmax(0,1fr)!important}.kendali>:not(.bln){order:-1}select{margin-bottom:8px}body:not(.dibuka) #lket{display:none}#lintasan .jam{font-size:30px}#lintasan .jam.kecil{display:none}#lintasan .angka{font-size:42px!important}#bagbulan .atas,#baghari,.batas{grid-template-columns:minmax(0,1fr)}.hl#laci .sumbu,#laci .nama{font-size:19px}#lketer{min-height:9.6em}#lbulan button{flex-basis:25%;font-size:14px;padding:0 2px}#kalender{max-width:340px;margin:auto}}
+@media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+</style></head>
 <body>
 <main>
-  <h1>Mau lari di Jakarta? Geser ke sore.</h1>
-  <p id="pembuka"></p>
-  <div class="alat">
-    <div class="pilih">
-      <label>Bulan<select id="bulan"></select></label>
-      <label class="geser"><span>Jam kamu biasa keluar: <span id="jamteks" class="k"></span></span>
-        <input id="jam" type="range" min="0" max="23" value="6"></label>
-    </div>
-    <figure>
-      <svg id="grafik" viewBox="0 0 360 262" role="img" aria-labelledby="ket"></svg>
-      <figcaption id="ket"></figcaption>
-    </figure>
-    <div class="hasil" aria-live="polite">
-      <p class="besar" id="kalimat"></p>
-      <table><thead><tr><th scope="col"><span hidden>Ukuran</span></th><th scope="col" class="k" id="hk"></th><th scope="col" class="b" id="hb"></th></tr></thead><tbody id="banding"></tbody></table>
-    </div>
-  </div>
-
-  <section class="bulan">
-    <div>
-      <h2>Juli paling kotor, Januari paling bersih</h2>
-      <p>Polanya ada di setiap bulan: <b class="b">jam 17</b> selalu di bawah <b class="k">jam 6</b>. Bedanya paling lebar di bulan Mei.</p>
-      <p>Pagi di bulan Januari masih lebih bersih daripada sore di bulan Juli.</p>
-    </div>
-    <figure><svg id="garis" viewBox="0 0 560 372" role="img" aria-label="Rata-rata PM2.5 jam 6 dan jam 17 untuk tiap bulan. Angkanya ada di tabel di bawah."></svg></figure>
-  </section>
-  <details><summary>Lihat semua angka dalam tabel</summary><div class="gulir" tabindex="0" role="region" aria-label="Tabel PM2.5 per jam dan bulan"><table id="tabel"></table></div></details>
+<section id="lintas" aria-labelledby="judul"><div class="kiri"><h1 id="judul">Jam berapa udara Jakarta paling bersih?</h1>
+<div id="tanya"><p>Geser pelarinya ke jam tebakanmu, lalu buka jawabannya. Datanya dari <span id="jumlah"></span> jam pengukuran di Jakarta Pusat, 2017 sampai 2021.</p><div class="baris"><button class="t utama" id="buka" type="button">Buka jawabannya</button></div></div>
+<div id="jawab" hidden><p id="kalimat" tabindex="-1" aria-live="polite"></p><table><thead><tr><td></td><th scope="col" class="k" id="hk"></th><th scope="col" class="b" id="hb"></th></tr></thead><tbody id="banding"></tbody></table><p id="nilaitebak"></p><div class="baris"><button class="t" id="putar" type="button"><span>Putar 24 jam</span></button><button class="t" id="ulang" type="button">Tebak ulang</button></div></div></div>
+<div class="kanan"><div id="lintasan" class="hl"></div><div class="kendali"><label class="bln" for="bulan">Bulan</label><label for="jam">Jam kamu keluar: <span id="jamteks" class="k"></span></label><select id="bulan" class="bln"></select><input id="jam" type="range" min="0" max="23" value="6"></div><p id="lket">Tinggi balok dan jumlah butir debu sama-sama menunjukkan PM2.5 rata-rata. Satu butir = 1 µg/m³.</p></div></section>
+<section id="bagbulan" class="isi" aria-labelledby="jbulan"><div class="atas"><div><h2 id="jbulan">Juli paling kotor, Januari paling bersih</h2><p style="margin-top:16px">Tepi atas tiap kartu adalah debu halus dari tengah malam ke tengah malam. Di kedua belas bulan, jam 5 sore lebih rendah daripada jam 6 pagi.</p></div><div id="lketer"><p id="lnama"></p><p id="lisi"></p><button class="t" id="pakai" type="button">Pakai bulan ini di lintasan</button></div></div><div id="laci" class="hl"></div><div id="lbulan" role="group" aria-label="Pilih bulan"></div></section>
+<section id="baghari" class="isi" aria-labelledby="jhari"><div class="kata"><h2 id="jhari">Coba di hari sungguhan</h2><p>Rata-rata menyembunyikan hari yang tidak ikut pola. Sobek satu tanggal acak, lalu lihat mana yang lebih bersih di hari itu.</p><p id="hari" aria-live="polite"></p><div class="baris"><button class="t utama" id="sobek" type="button">Sobek satu hari</button><button class="t" id="seratus" type="button">Sobek sampai 100</button><button class="t" id="lagi" type="button" hidden>Mulai dari nol</button></div></div><div id="kalender" class="hl"></div><div><div id="tumpukan" class="hl"></div><div class="hitung"><div class="k"><b id="nk">0</b>hari sore tidak lebih bersih</div><div class="b"><b id="nb">0</b>hari sore lebih bersih</div></div><p id="total"></p></div></section>
 </main>
-<div class="batas"><div class="isi">
-  <h2>Yang perlu kamu tahu sebelum percaya</h2>
-  <ul>
-    <li>Ini pola masa lalu, <b>bukan ramalan hari ini</b>. Cek alat ukur terdekat sebelum berangkat.</li>
-    <li>Datanya dari <b>satu alat ukur</b> di Jakarta Pusat. Tempatmu bisa beda, apalagi di pinggir jalan besar.</li>
-    <li>Datanya berhenti di 2021. Tahun sesudahnya terlalu banyak yang kosong untuk dibandingkan dengan adil.</li>
-    <li>Label jam menandai akhir pengukuran: angka jam 17.00 merekam udara dari jam 16.00 sampai 17.00.</li>
-    <li>Suhu terasa dan hujan berasal dari model cuaca, bukan alat ukur yang sama.</li>
-    <li>PM2.5 itu debu halus. Halaman ini tidak menghitung polutan lain, seperti ozon yang biasanya naik saat terik.</li>
-    <li>Bukan saran medis. Kalau punya asma atau sakit jantung, ikuti kata dokter.</li>
-  </ul>
-</div></div>
-<footer>PM2.5: stasiun Kedutaan Besar AS di Jakarta Pusat, lewat <a href="https://openaq.org">OpenAQ</a>. Cuaca: <a href="https://open-meteo.com">Open-Meteo</a> (ERA5, CC BY 4.0). Dibuat oleh Ahmad Rafsan, <a href="https://rafsan.online">rafsan.online</a>.</footer>
-<script src="data.js"></script>
-<script>
-const BULAN=["Sepanjang tahun","Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
-const $=id=>document.getElementById(id), jam2=h=>String(h).padStart(2,"0")+".00", koma=v=>v.toFixed(1).replace(".",",");
-const acak=n=>Math.abs(Math.sin(n*12.9898)*43758.5453)%1;
-$("bulan").innerHTML=BULAN.map((b,i)=>`<option value="${i}">${b}</option>`).join("");
-$("pembuka").textContent=`Dari 2017 sampai 2021, debu halus di Jakarta Pusat paling pekat dari dini hari sampai jam 8 pagi, dan paling tipis sekitar jam 5 sore. Ini hasil ${DATA.hours.toLocaleString("id-ID")} jam pengukuran.`;
-function grafik(m,h){
-  const d=DATA.months[m], y0=236; let s="";
-  for(let j=0;j<24;j++){
-    const w=j===h?"var(--kamu)":j===d.best?"var(--bersih)":"var(--debu)", n=Math.round(d.pm[j]), x=j*15; let c="";
-    for(let i=0;i<n;i++) c+=`<circle cx="${(x+4.6+i%2*5.8+acak(j*99+i)*1.2-.6).toFixed(1)}" cy="${(y0-4-(i>>1)*7+acak(j*77+i+.5)*1.4-.7).toFixed(1)}" r="2.5"/>`;
-    s+=`<g class="kolom" data-j="${j}" fill="${w}"><rect x="${x}" y="0" width="15" height="${y0}" fill="transparent"/>${c}`;
-    if(j===h||j===d.best) s+=`<text x="${Math.min(346,Math.max(12,x+7.5))}" y="${y0-10-Math.ceil(n/2)*7}" text-anchor="middle" style="fill:${w};font-weight:800;font-size:13px">${n}</text>`;
-    s+="</g>";
-    if(j%3===0) s+=`<text x="${x+7.5}" y="${y0+17}" text-anchor="middle" font-size="11">${String(j).padStart(2,"0")}</text>`;
-  }
-  $("grafik").innerHTML=s+`<path d="M0 ${y0}H360" stroke="#15262f" stroke-width="1"/>`;
-  document.querySelectorAll(".kolom").forEach(k=>k.onclick=()=>{$("jam").value=k.dataset.j;gambar()});
-}
-function gambar(){
-  const m=+$("bulan").value,h=+$("jam").value,d=DATA.months[m],b=d.best,sama=h===b,turun=Math.round((1-d.pm[b]/d.pm[h])*100);
-  $("jamteks").textContent=jam2(h); $("jam").setAttribute("aria-valuetext","Jam "+jam2(h));
-  grafik(m,h);
-  $("ket").textContent=`Satu titik = 1 µg/m³ PM2.5, rata-rata tiap jam. ${m?"Bulan "+BULAN[m]+", ":""}2017 sampai 2021. Pilih kolom untuk mengganti jam.`;
-  $("kalimat").innerHTML=sama?`<span class="b">Jam ${jam2(h)}</span> sudah jam paling bersih antara jam 5 pagi dan 9 malam.`
-    :`Pindah ke <span class="b">${jam2(b)}</span>, debunya ${turun>0?turun+"% lebih sedikit":"kurang lebih sama"}. Jam itu lebih bersih di ${d.wins[h]} dari 100 hari.`;
-  $("hk").textContent=jam2(h); $("hb").textContent=sama?"":jam2(b);
-  $("banding").innerHTML=[["Debu halus",i=>koma(d.pm[i])+" µg/m³"],["Terasa",i=>d.heat[i]+" °C"],["Jam yang hujan",i=>d.rain[i]+"%"]].map(([n,f])=>`<tr><th scope="row">${n}</th><td>${f(h)}</td><td>${sama?"":f(b)}</td></tr>`).join("");
-}
-(function(){
-  const X=v=>96+v/70*450; let s="";
-  for(const v of [0,20,40,60]) s+=`<path d="M${X(v)} 24V340" stroke="#15262f" stroke-opacity=".16"/><text x="${X(v)}" y="360" text-anchor="middle" font-size="14">${v}${v===60?" µg/m³":""}</text>`;
-  s+=`<text x="${X(DATA.months[1].pm[17])}" y="14" text-anchor="middle" font-size="14" style="fill:var(--bersih);font-weight:700">17.00</text><text x="${X(DATA.months[1].pm[6])+14}" y="14" text-anchor="middle" font-size="14" style="fill:var(--kamu);font-weight:700">06.00</text>`;
-  for(let m=1;m<13;m++){const y=12+m*26,p=DATA.months[m].pm;
-    s+=`<text x="0" y="${y+5}" font-size="15" style="fill:var(--tinta)">${BULAN[m]}</text><path d="M${X(p[17])} ${y}H${X(p[6])}" stroke="#8398a3" stroke-width="3"/><circle cx="${X(p[17])}" cy="${y}" r="6.5" fill="var(--bersih)"/><circle cx="${X(p[6])}" cy="${y}" r="6.5" fill="var(--kamu)"/>`}
-  $("garis").innerHTML=s;
-  $("tabel").innerHTML=`<thead><tr><th scope="col">Jam</th>${BULAN.map((b,i)=>`<th scope="col">${i?b.slice(0,3):"Semua"}</th>`).join("")}</tr></thead><tbody>${[...Array(24).keys()].map(j=>`<tr><th scope="row">${jam2(j)}</th>${DATA.months.map(d=>`<td>${koma(d.pm[j])}</td>`).join("")}</tr>`).join("")}</tbody>`;
-})();
-$("bulan").onchange=$("jam").oninput=gambar; gambar();
-</script>
-</body>
-</html>
+<div class="batas"><h2>Yang perlu kamu tahu sebelum percaya</h2><ul><li>Ini pola masa lalu, <b>bukan ramalan hari ini</b>. Cek alat ukur terdekat sebelum berangkat.</li><li>Datanya dari <b>satu alat ukur</b> di Jakarta Pusat. Tempatmu bisa beda, apalagi di pinggir jalan besar.</li><li>Datanya berhenti di 2021. Tahun sesudahnya terlalu banyak yang kosong untuk dibandingkan dengan adil.</li><li>Label jam menandai akhir pengukuran: angka jam 17.00 merekam udara dari jam 16.00 sampai 17.00.</li><li>Suhu terasa dan hujan berasal dari model cuaca, bukan alat ukur yang sama.</li><li>PM2.5 itu debu halus. Halaman ini tidak menghitung polutan lain, seperti ozon yang biasanya naik saat terik.</li><li>Bukan saran medis. Kalau punya asma atau sakit jantung, ikuti kata dokter.</li></ul><details><summary>Lihat semua angka dalam tabel</summary><div class="gulir" tabindex="0" role="region" aria-label="Tabel PM2.5 per jam dan bulan"><table id="tabel"></table></div></details></div>
+<footer><p>PM2.5: stasiun Kedutaan Besar AS di Jakarta Pusat, lewat <a href="https://openaq.org">OpenAQ</a>. Cuaca: <a href="https://open-meteo.com">Open-Meteo</a> (ERA5, CC BY 4.0). Mesin gambar: <a href="https://github.com/lucasmarkes/hairline">Hairline</a> (MIT). Dibuat oleh Ahmad Rafsan, <a href="https://rafsan.online">rafsan.online</a>.</p></footer>
+<script src="data.js"></script><script src="harian.js"></script><script src="hairline.js"></script><script src="gambar.js"></script><script src="halaman.js"></script>
+</body></html>
